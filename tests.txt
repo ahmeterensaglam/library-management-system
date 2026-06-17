@@ -1,0 +1,26 @@
+--- KÜTÜPHANE YÖNETİM SİSTEMİ TEST SENARYOLARI ---
+
+Test 1: Kitap ve Üye Ekleme Başarısı
+- Girdi: Kitap Adı: "1984", Yazar: "George Orwell" | Üye Adı: "Ahmet", E-posta: "ahmet@email.com"
+- Beklenen: Başarılı kayıt ve listeleme ekranında verilerin görülmesi.
+- Sonuç: BAŞARILI
+
+Test 2: Tekil E-posta Kontrolü (Unique Constraint)
+- Girdi: "ahmet@email.com" adresiyle ikinci bir üye ekleme denemesi.
+- Beklenen: "Hata: Bu e-posta adresi sistemde zaten kayıtlı!" uyarısının alınması.
+- Sonuç: BAŞARILI
+
+Test 3: Ödünç Verme İşlemi (Üye Kontrollü)
+- Girdi: 1 Nolu Kitabı, 1 Nolu Üyeye ödünç ver komutu.
+- Beklenen: Kitap durumunun "Borrowed" olarak güncellenmesi ve işlemin "Ödünç İşlem Geçmişi" menüsünde listelenmesi.
+- Sonuç: BAŞARILI
+
+Test 4: Kısıt (Constraint) Testi - Üzerinde Kitap Olan Üyeyi Silme
+- Girdi: Elinde henüz iade edilmemiş kitap bulunan 1 Nolu üyeyi silme komutu.
+- Beklenen: "Hata: Bu üyenin iade etmediği kitap var, önce iade alınmalı!" uyarısının verilmesi ve üyenin silinmemesi.
+- Sonuç: BAŞARILI
+
+Test 5: İade İşlemi ve Veri Silme
+- Girdi: 1 Nolu kitabın iade alınması, ardından kitap ve üye kayıtlarının silinmesi.
+- Beklenen: İade sonrası durumun "Available" olması, sonrasında kitap ve üye kayıtlarının veritabanından başarıyla kaldırılması.
+- Sonuç: BAŞARILI
